@@ -1,127 +1,259 @@
-Hale - buy list (everything that is not printed)
-================================================
+WRIGHT: SHOPPING LIST (everything that is not an STL file)
+============================================================
 
-Generic types are given, not shops or brands: check each item against the sizes here before buying.
-Prices are left out on purpose because they change. The screw counts include about 10% spare.
-
-Joint actuators
----------------
-  4      Type A joint actuator: 250 N m peak, 90 N m continuous, ~11 rad/s at 48 V, CAN-FD, absolute output encoder, 120 mm across   [hip pitch x2, knees x2]
-  14     Type B joint actuator: 120 N m peak, 40 N m continuous, ~15 rad/s, CAN-FD, absolute encoder, 100 mm across   [hip twist x2, hip roll x2, ankles x4, waist twist, waist bend, shoulder pitch x2, shoulder roll x2]
-  6      Type C joint actuator: 40 N m peak, 14 N m continuous, ~20 rad/s, CAN-FD, absolute encoder, 76 mm across   [upper arm twist x2, elbows x2, forearm twist x2]
-  6      Type D joint actuator: 10 N m peak, 3.5 N m continuous, ~25 rad/s, CAN-FD, absolute encoder, 56 mm across   [wrist pitch x2, wrist side x2, neck twist, neck nod]
-  2 (optional) Spare actuators, optional: one type A and one type B   [save weeks of waiting if a driver fails]
-
-Hands
------
-  12     Micro linear actuator, 15 mm stroke, about 40 N, 6 V, with position feedback (potentiometer)   [six per hand]
-  2      Raspberry Pi Pico 2 (hand board)
-  6      DRV8833 dual motor driver board   [three per hand]
-  2      CD74HC4051 8-channel analogue multiplexer board
-  2      MAX3485 RS-485 transceiver board (3.3 V)
-  2      USB to RS-485 adapter (for the computer end)
-  2      12 V to 6 V buck converter, 10 A   [finger drive power]
-
-Sensors and computer
+Inside the actuators
 --------------------
-  1      Main computer: NVIDIA Jetson Orin NX 16 GB on a carrier board (or any 64-bit Linux computer with a CUDA GPU and 4+ USB ports)   [runs everything in hale/]
-  1      NVMe SSD, 512 GB or more
-  1      Stereo depth camera, USB 3, global shutter, about 90 degree view   [in the head]
-  2      USB camera, small, 1080p, wide angle   [one on each wrist (for learned skills)]
-  1      USB microphone array (4 mics) and a small 5 W speaker with USB sound card   [voice commands are not in the software yet]
-  1      Raspberry Pi Pico 2 (body board)   [safety, IMU and foot loads]
-  1      ICM-42688-P IMU breakout board (SPI)   [mount it at the middle of the pelvis]
-  1      ADS131M08 8-channel 24-bit ADC board   [reads the eight foot load cells]
-  5      USB to CAN-FD adapter (SocketCAN supported, 5 Mbit data rate)   [can0 left leg, can1 right leg, can2 left arm, can3 right arm, can4 waist and neck]
-  1      Wi-Fi 6 router or access point (for the teleop page and updates)
+For the 40 sealed actuators. The housings, jackets, covers and output flanges are STL files (Actuators).
+     5  Size A: frameless brushless torque motor, stator about 115 mm outside, 48 V, with Hall sensors  (stator glues into the motor housing; rotor onto the hollow shaft (30 mm bore))
+     5  Size A: strain-wave (harmonic) gear component set, size 32, ratio 100:1 (80:1 for size E), hollow, with cross-roller output bearing  (peak 320 N m, all day 110 N m at the output)
+    10  Size A: absolute magnetic encoder ring kit, 19-bit or better, hollow  (one on the motor, one on the output)
+     5  Size A: strain-gauge torque sensor ring for a size 32 gear, with amplifier  (between the gear and the output flange)
+     5  Size A: spring-applied (fail-safe) electromagnetic brake, 24 V, hollow shaft  (clamps when power goes)
+     5  Size A: servo driver board, 48 V, field-oriented control, CAN-FD, safe torque off input, temperature sensing  (about 60 A peak)
+     7  Size B: frameless brushless torque motor, stator about 96 mm outside, 48 V, with Hall sensors  (stator glues into the motor housing; rotor onto the hollow shaft (25 mm bore))
+     7  Size B: strain-wave (harmonic) gear component set, size 25, ratio 100:1 (80:1 for size E), hollow, with cross-roller output bearing  (peak 200 N m, all day 70 N m at the output)
+    14  Size B: absolute magnetic encoder ring kit, 19-bit or better, hollow  (one on the motor, one on the output)
+     7  Size B: strain-gauge torque sensor ring for a size 25 gear, with amplifier  (between the gear and the output flange)
+     7  Size B: spring-applied (fail-safe) electromagnetic brake, 24 V, hollow shaft  (clamps when power goes)
+     7  Size B: servo driver board, 48 V, field-oriented control, CAN-FD, safe torque off input, temperature sensing  (about 45 A peak)
+    11  Size C: frameless brushless torque motor, stator about 80 mm outside, 48 V, with Hall sensors  (stator glues into the motor housing; rotor onto the hollow shaft (20 mm bore))
+    11  Size C: strain-wave (harmonic) gear component set, size 20, ratio 100:1 (80:1 for size E), hollow, with cross-roller output bearing  (peak 120 N m, all day 45 N m at the output)
+    22  Size C: absolute magnetic encoder ring kit, 19-bit or better, hollow  (one on the motor, one on the output)
+    11  Size C: strain-gauge torque sensor ring for a size 20 gear, with amplifier  (between the gear and the output flange)
+    11  Size C: spring-applied (fail-safe) electromagnetic brake, 24 V, hollow shaft  (clamps when power goes)
+    11  Size C: servo driver board, 48 V, field-oriented control, CAN-FD, safe torque off input, temperature sensing  (about 30 A peak)
+     6  Size D: frameless brushless torque motor, stator about 64 mm outside, 48 V, with Hall sensors  (stator glues into the motor housing; rotor onto the hollow shaft (15 mm bore))
+     6  Size D: strain-wave (harmonic) gear component set, size 17, ratio 100:1 (80:1 for size E), hollow, with cross-roller output bearing  (peak 60 N m, all day 22 N m at the output)
+    12  Size D: absolute magnetic encoder ring kit, 19-bit or better, hollow  (one on the motor, one on the output)
+     6  Size D: strain-gauge torque sensor ring for a size 17 gear, with amplifier  (between the gear and the output flange)
+     6  Size D: spring-applied (fail-safe) electromagnetic brake, 24 V, hollow shaft  (clamps when power goes)
+     6  Size D: servo driver board, 48 V, field-oriented control, CAN-FD, safe torque off input, temperature sensing  (about 20 A peak)
+    11  Size E: frameless brushless torque motor, stator about 50 mm outside, 48 V, with Hall sensors  (stator glues into the motor housing; rotor onto the hollow shaft (12 mm bore))
+    11  Size E: strain-wave (harmonic) gear component set, size 14, ratio 100:1 (80:1 for size E), hollow, with cross-roller output bearing  (peak 25 N m, all day 10 N m at the output)
+    22  Size E: absolute magnetic encoder ring kit, 19-bit or better, hollow  (one on the motor, one on the output)
+    11  Size E: strain-gauge torque sensor ring for a size 14 gear, with amplifier  (between the gear and the output flange)
+    11  Size E: servo driver board, 48 V, field-oriented control, CAN-FD, safe torque off input, temperature sensing  (about 12 A peak)
 
-Power and safety
+Finger drives and tendons
+-------------------------
+Ten drives per forearm, on the finger drive rack.
+    20  Brushless linear tendon drive, 16 mm body, 180 N, 30 mm stroke, force sensor, CAN-FD  (the shop hands use the same drives through the cuff couplers)
+     1  Stainless 7x19 wire rope, 1.0 mm, 25 m (tendons)  (about 40 tendons for two pairs of hands)
+     1  PTFE tube 1.2 x 2.0 mm, 10 m (tendon sheaths)
+    80  Stainless crimp ferrules for 1.0 mm wire
+     4  Tendon quick couplers, set of 10 (ball and socket, stainless)  (one set per hand)
+    68  3 mm hardened stainless pin, 20 mm, with e-clips (finger joints)  (17 per hand, four hands)
+    20  Sealed fingertip sensor: pressure array, slip (vibration) sensor and thermistor to 250 C  (one per finger and thumb, both pairs of hands)
+     4  Platinum-cure food-grade silicone kit, Shore 30A, 500 g  (finger sleeves and palm webs of the food hands, cast in the printed mould)
+
+Bone tubes and metal stock
+--------------------------
+Cut each tube square to length, deburr, and bond into its sockets with retaining compound as well as the clamp screws.
+     2  Femur tube: 60 x 3 mm 7075-T6 (or 6082-T6) aluminium, cut to 405 mm
+     2  Tibia (shin) tube: 50 x 3 mm 7075-T6 (or 6082-T6) aluminium, cut to 359 mm
+     2  Humerus (upper arm) tube: 50 x 3 mm 7075-T6 (or 6082-T6) aluminium, cut to 155 mm
+     2  Forearm tube: 40 x 2 mm 6082-T6 aluminium, cut to 125 mm
+    24  Rib: 10 x 1 mm 316 stainless tube, about 380 mm, bent on the printed rib form  (12 pairs)
+     4  8 mm 316 threaded rod, 400 mm (Achilles rods)  (with disc spring stacks)
+     2  M10 316 threaded rod, 300 mm (knee pushrods)  (set with the rod gauge)
+     1  Loctite 638 retaining compound, 50 ml  (tube joints)
+     1  Loctite 243 thread locker, 50 ml  (every screw on a moving part)
+
+Brain: Raspberry Pi 5 and its HATs
+----------------------------------
+The Pi 5 runs the robot's software (this app's Software tab): the 500 Hz control loop, balance, the hands, vision and the jobs. It is not a safety device: the safety controller below can stop the robot whatever the Pi does.
+     1  Raspberry Pi 5, 16 GB
+     1  Raspberry Pi Active Cooler  (or the tray's fan duct with a 30 mm fan)
+     1  Raspberry Pi AI HAT+ (26 TOPS)  (runs the vision networks; uses the Pi's PCIe connector)
+     1  Two-channel isolated CAN-FD HAT (MCP2518FD on SPI)  (can0 and can1: the legs)
+     4  USB CAN-FD adapter, gs_usb (candleLight FD) firmware, isolated  (can2 to can5: the arms, the spine and neck, and the finger drives)
+     1  Powered USB 3 hub, 4 ports, 12 V input
+     1  CAN-FD I/O node, 8 inputs and 4 outputs at 24 V (knee stay-lock solenoids and their sensors, battery latch, light tower)  (on can4 at address 0x34; the software sends it a heartbeat)
+     1  USB 3 SSD, 1 TB (logs, demonstrations, maps)  (the PCIe lane is taken by the AI HAT+)
+     1  12 V to 5.1 V 5 A DC-DC converter with USB-C power output for the Pi 5  (set the Pi's PSU_MAX_CURRENT to 5000)
+     1  microSD card 64 GB, A2 (Raspberry Pi OS 64-bit, Bookworm)
+     1  Raspberry Pi RTC battery (rechargeable ML-2020, on the J5 header)
+
+Senses
+------
+     2  Raspberry Pi Global Shutter Camera (IMX296) with a 6 mm C/CS lens  (the stereo eyes, 80 mm apart, on the Pi's two camera ports)
+     1  USB 3 depth camera for near work (0.1 to 1 m)  (between the eyes)
+     1  Radiometric thermal camera module, 160 x 120, USB, -10 to 400 C  (the thermal eye)
+     1  Gas sensor board: VOC/gas array (BME688 type) plus CO and smoke sensors, I2C  (the nose)
+     1  USB microphone array, 6 microphones  (in the printed ring)
+     1  Splash-proof 3 W speaker and USB audio amplifier
+     1  Addressable LED strip, 30 LEDs, 5 V  (face lights)
+     2  Six-axis force/torque sensor, 80 mm across, 18 mm thick, 2000 N / 100 N m, CAN-FD  (under each ankle)
+     2  IMU, 6-axis industrial grade, 1 kHz, CAN-FD output  (pelvis and chest)
+     2  Inductive proximity sensor M8 (knee stay-lock)
+     4  Coolant flow sensor, 6 mm barbs  (one per limb)
+     1  Probe thermometer with USB or Bluetooth link  (for doneness, held in a hand)
+
+Power
+-----
+Read the safety notes on the battery before you buy it.
+     1  LFP battery pack, 14S (44.8 V), about 45 Ah (2 kWh), with BMS on CAN and cell heaters, in a sealed case  (about 13 kg in real LFP cells (Bone to Board estimated 9.5 kg). It rides on the battery saddle behind the pelvis)
+     1  LFP charger for 14S, 10 A, with CAN  (charge in the fire-rated cabinet only)
+     1  48 V contactor, 200 A, with pre-charge resistor and economiser
+     1  150 A ANL fuse and holder
+     6  30 A blade fuse and sealed holder (one per limb and the spine)
+     6  Hall current sensor, 50 A
+     1  48 V to 24 V DC-DC, 300 W, isolated  (hands, senses, brakes, solenoids)
+     1  48 V to 12 V DC-DC, 150 W, isolated  (Pi, hub, cameras, fans)
+     1  Shielded 48 V cable, 10 mm2 silicone, 10 m, and 4 mm2, 20 m
+     1  Twisted pair CAN cable, 120 ohm, 50 m, and 120 ohm terminators x12
+     8  M16 IP67 circular connector pairs, 8-pin  (at the limb connector plates)
+    12  Sealed IP67 CAN connector pairs (M8 4-pin)
+
+Cooling
+-------
+Food-grade propylene glycol and water, so a leak is not poison.
+     1  Brushless coolant pump, 24 V, sealed
+     1  Radiator 2 x 80 mm with two 24 V fans  (behind the printed grille)
+     1  Reservoir 2 litres with level sensor
+     1  Food-grade silicone hose 6 x 10 mm, 15 m
+     8  Dry-break quick coupling pairs, 6 mm  (at the shoulders and hips)
+     1  Food-grade propylene glycol, 5 litres  (mix 30% with distilled water)
+
+Safety
+------
+Hardware that stops the robot without the Pi. Get these before anything moves.
+     1  Two-channel safety controller (PL e / SIL 3) with safe torque off outputs  (on the printed safety plate)
+     2  Safety relay for the contactor and the brakes
+     2  22 mm red mushroom e-stop, 2 NC contacts, IP67  (in the printed housings on the back)
+     1  Wireless e-stop and teach pendant with three-position enabling switch  (held by the second person)
+     1  Safety laser scanner with zone outputs, and a red/yellow/green light tower  (watches the floor round the work station)
+     1  Assembly gantry with 500 kg chain hoist and a harness ring  (the robot is built and first run hanging in it)
+
+Skin and covers
+---------------
+The big silicone skins are cast by a moulder from the robot's shapes; the small finger sleeves you cast yourself in the printed mould.
+     1  Moulded silicone skin set: leg sleeves, torso suit, arm sleeves (food-grade, blue, metal-detectable)  (quote from a silicone moulder)
+     2  Nitrile safety-boot soles, oil and fat resistant (cut to the printed sole shape)  (for work on wet floors)
+     1  Clear polycarbonate sheet 2 mm, 300 x 300 mm  (vacuum-formed over the printed visor buck)
+     4  Silicone bellows for the spine joints (food-grade)
+
+Screws, pins, bearings and seals (counted from the files)
+---------------------------------------------------------
+Counted from the holes in every part, for one robot (spare 10%).
+     3  10 mm hardened stainless pin, 112 mm (toe hinge)
+     5  10 mm hardened stainless shaft, 60 mm, with e-clips (knee pins)
+     3  16 mm hardened stainless pin, 66 mm (ankle pitch)
+     3  20 mm hollow elbow axle, 17-4 stainless, 84 mm long, with circlips
+     3  22 mm red mushroom e-stop, 2 NC contacts, IP67, with yellow label
+     2  35 mm DIN rail, 150 mm
+    14  4 mm hardened dowel pins, 12 mm (cuff alignment)
+     3  6 mm hardened pin, 20 mm (stay-lock pivot)
+     5  6804-2RS bearing (20 x 32 x 7), stainless
+     5  8 mm 316 stainless threaded rod, 400 mm (Achilles rods, cut to length)
+     3  8 mm hardened stainless pin, 76 mm (ankle roll)
+     5  8 mm stainless pin, 22 mm (thumb base)
+     6  FKM O-ring 118 x 2.0 mm (housing joint)
+    13  FKM O-ring 36 x 2.0 mm (rear cover)
+     7  FKM O-ring 48 x 2.0 mm (rear cover)
+    13  FKM O-ring 53 x 2.0 mm (housing joint)
+    13  FKM O-ring 62 x 2.0 mm (rear cover)
+     7  FKM O-ring 67 x 2.0 mm (housing joint)
+     8  FKM O-ring 78 x 2.0 mm (rear cover)
+    13  FKM O-ring 83 x 2.0 mm (housing joint)
+     6  FKM O-ring 96 x 2.0 mm (rear cover)
+     8  FKM O-ring 99 x 2.0 mm (housing joint)
+    88  G1/8 to 6 mm hose barb, 316 stainless
+     9  HK0810 needle bearing (8 x 12 x 10)
+    18  HK1012 needle bearing (10 x 14 x 12, sealed)
+     5  HK1612 needle bearing (16 x 22 x 12)
+    13  IP68 cable gland M12 (power and CAN)
+    32  IP68 cable gland M16 (power and CAN)
+     5  M10 rod end with stud, 316 stainless (pushrod ends)
+     3  M10 shoulder bolt, 316, 20 mm (pushrod to shin lever)
+     3  M16 cable gland
+    10  M2 brass heat-set insert (3 mm long)
+     9  M2 x 6 screws for the camera boards
+    22  M2 x 6 socket head screw, A4 stainless (nail)
+    15  M2.5 brass heat-set insert (4 mm long)
+     9  M2.5 x 12 mm brass standoffs (Pi 5 and HAT stack)
+     9  M2.5 x 6 socket head screw, A4 stainless (Pi 5 stack)
+    18  M3 brass heat-set insert (5.7 mm long)
+     9  M3 x 10 socket head screw, A4 stainless (camera bar)
+   106  M3 x 12 socket head screw, A4 stainless (actuator housing)
+   150  M3 x 12 socket head screw, A4 stainless (flange to gear output)
+    80  M3 x 12 socket head screw, A4 stainless (output flange)
+   264  M3 x 12 socket head screw, A4 stainless (rear cover)
+   150  M3 x 16 socket head screw, A4 stainless (housing joint)
+     9  M3 x 26 socket head screw, A4 stainless (palm to cuff)
+    20  M4 brass heat-set insert (8.1 mm long)
+     5  M4 x 10 socket head screw, A4 stainless (CAN tray)
+     8  M4 x 10 socket head screw, A4 stainless (safety plate)
+     5  M4 x 10 socket head screw, A4 stainless (tray to yoke)
+   203  M4 x 12 socket head screw, A4 stainless (flange to gear output)
+    14  M4 x 12 socket head screw, A4 stainless (sole carrier)
+    53  M4 x 14 socket head screw, A4 stainless (actuator housing)
+    53  M4 x 14 socket head screw, A4 stainless (output flange)
+   203  M4 x 16 socket head screw, A4 stainless (housing joint)
+    53  M4 x 16 socket head screw, A4 stainless (rib clip)
+     2  M5 brass heat-set insert (9.5 mm long)
+    18  M5 nyloc nut, A4
+    14  M5 x 16 socket head screw, A4 stainless (foot sensor top)
+   203  M5 x 18 socket head screw, A4 stainless (actuator housing)
+   198  M5 x 18 socket head screw, A4 stainless (output flange)
+     5  M5 x 20 socket head screw, A4 stainless (stay-lock notch)
+     9  M5 x 24 socket head screw, A4 stainless (tube clamp)
+     9  M5 x 40 socket head screw, A4 stainless (yoke halves)
+     2  M6 brass heat-set insert (12.7 mm long)
+    49  M6 nyloc nut, A4
+    66  M6 x 20 socket head screw, A4 stainless (actuator housing)
+    66  M6 x 20 socket head screw, A4 stainless (output flange)
+     9  M6 x 26 socket head screw, A4 stainless (saddle to pelvis)
+    36  M6 x 26 socket head screw, A4 stainless (tube clamp)
+    14  M6 x 50 socket head screw, A4 stainless (pelvis halves)
+     9  M8 ball joint (angle joint) with stud, 316 (Achilles rod ends)
+     5  M8 rod end with stud, 316 (elbow link)
+     3  M8 threaded rod 316, 120 mm (elbow link, cut to length)
+    22  brushless linear tendon drive, 16 mm body, 180 N, 30 mm stroke, with force sensor and CAN-FD
+    11  cable tie 2.5 mm
+     3  compression spring 8 x 20 mm, stainless
+     5  disc springs 8.2 x 16 x 0.9 mm, stainless, stack of 12 (in the rod)
+     6  double-lip FKM rotary shaft seal, 106 mm shaft (food-safe, output)
+    13  double-lip FKM rotary shaft seal, 42 mm shaft (food-safe, output)
+     7  double-lip FKM rotary shaft seal, 54 mm shaft (food-safe, output)
+    13  double-lip FKM rotary shaft seal, 69 mm shaft (food-safe, output)
+     8  double-lip FKM rotary shaft seal, 87 mm shaft (food-safe, output)
+     3  gas spring 150 N, 100 mm stroke, stainless, with M8 eye ends (carries the arm)
+     3  inductive proximity sensor M8, PNP (lock sensor)
+    16  nitrile/FKM O-ring 102 x 2.0 mm (jacket seals)
+    11  nitrile/FKM O-ring 122 x 2.0 mm (jacket seals)
+    25  nitrile/FKM O-ring 52 x 2.0 mm (jacket seals)
+    14  nitrile/FKM O-ring 68 x 2.0 mm (jacket seals)
+    25  nitrile/FKM O-ring 84 x 2.0 mm (jacket seals)
+     3  pull solenoid, 24 V, 10 mm stroke, IP65
+     3  quick-release battery latch, stainless, with interlock switch
+     3  sealed 12-pin spring contact block (power, CAN-FD, hand sensors), IP67
+     3  slip ring, 12 mm through bore, 12 circuits (48 V, CAN, sensors), IP65
+     5  tendon quick couplers (ball and socket), stainless, set of 10
+     3  toe link: M5 x 60 mm turnbuckle with two M5 rod ends, stainless
+     3  torsion spring, 10 mm bore, 90 degree legs, stainless (holds the toes flat)
+
+Taps and reamers
 ----------------
-  1      48 V (13S) lithium-ion battery pack, 30 Ah, with built-in BMS (100 A continuous) and XT90 lead   [about 1.4 kWh; use a ready-made pack, do not build one]
-  1      Charger for 13S lithium-ion (54.6 V), 5 A
-  1      DC contactor, 48 V 100 A rated contacts, 12 V coil   [cuts all motor power]
-  1      Red mushroom e-stop button, 22 mm, normally closed, latching (twist to release)   [on the upper back]
-  1      Wireless e-stop: handheld transmitter + receiver with a normally closed relay contact   [the operator keeps the transmitter in hand]
-  1      Pre-charge resistor 100 ohm 50 W and a 12 V relay   [charges the drivers' capacitors before the contactor closes]
-  1      Main fuse 80 A (ANL or MIDI) with holder   [right at the battery]
-  5      Fuses 20 A blade with holders   [one per CAN bus power branch]
-  1      DC-DC converter 48 V to 19 V, 150 W   [main computer]
-  1      DC-DC converter 48 V to 12 V, 100 W   [body board, contactor coil, cameras, hand power]
-  1      Key switch for logic power
-  2      Copper bus bar or distribution block, 48 V
-  40     XT60 and XT30 connector pairs   [actuator power taps]
-  5 m each Silicone wire 12 AWG red/black
-  10 m each Silicone wire 16 AWG red/black
-  20 m   CAN cable: twisted pair 24 AWG with shield
-  10     120 ohm CAN termination resistors   [one at each end of each bus]
+Metal parts come with tap-drill holes: tap them yourself, or ask the printing service to.
+     1  G1/8 (pipe thread, for the hose barbs) tap and holder  (80 holes)
+     1  M2 tap and holder  (20 holes)
+     1  M3 tap and holder  (712 holes)
+     1  M4 tap and holder  (494 holes)
+     1  M5 tap and holder  (356 holes)
+     1  M6 tap and holder  (132 holes)
+     1  M8 tap and holder  (4 holes)
+     1  Reamers: 3.00, 8.00, 10.00, 16.00 and 20.00 mm H7, and stator bores (size A to E)  (bearing and pin bores)
 
-Frame stock (cut to length)
+Filament and metal printing
 ---------------------------
-  2.4 m  6061 aluminium square tube 40 x 40 x 2 mm   [thighs 2 x 300 mm, shins 2 x 290 mm, spine 2 x 380 mm, shoulder crosses 2 x 120 mm (cut each to fit, see the guide)]
-  1.0 m  6061 aluminium square tube 30 x 30 x 2 mm   [upper arms 2 x 200 mm, elbow links 2 x 60 mm, wrists 2 x 100 mm]
-  1      Aluminium plate 4 mm, 250 x 150 mm   [stiffener under the pelvis halves]
-
-Tools and workshop safety (not part of the robot)
--------------------------------------------------
-  1      Overhead lifting frame or gantry, rated 200 kg or more, with a chain hoist   [the robot must hang from it for bring-up and every first test of a new skill]
-  1      Two lifting straps and a chest harness for the robot   [clip to the lifting eye on the top rib frame]
-  1      3D printer with at least 256 x 256 x 256 mm build volume, hardened nozzle for PA-CF, enclosure
-  1      Soldering iron with heat-set insert tips
-  1      Torque wrench (2 to 12 N m) and metric hex bits
-  1      Medium-strength thread locker (blue)   [on every screw into an actuator]
-  1      Multimeter and a current-limited bench power supply (60 V, 5 A)   [for first power-up of each actuator]
-  1      Safety glasses and gloves
-
-Screws, nuts, inserts, bearings and pins (counted from the printed parts)
--------------------------------------------------------------------------
-  12     1 mm braided steel or Dyneema cable, 400 mm (finger tendon)
-  2      1/4-20 x 8 mm camera screw
-  2      12 mm steel shaft, 70 mm long (ankle roll pin)
-  4      15 mm shaft collar
-  2      15 mm steel shaft, 120 mm long (ankle pitch pin)
-  20     2 mm steel pin, 16 mm long (linkage)
-  2      25 mm hook-and-loop strap with buckle, 600 mm
-  20     3 mm steel pin, 16 mm long
-  8      3 mm steel pin, 16 mm long (finger knuckle)
-  2      3 mm steel pin, 30 mm long (thumb swing)
-  4      6202-2RS ball bearing (15 x 35 x 11 mm)
-  14     M2 x 12 screw
-  14     M2.5 x 4 brass heat-set insert
-  71     M2.5 x 8 self-tapping screw (cover)
-  14     M2.5 x 8 socket head screw
-  33     M3 x 10 socket head screw
-  119    M3 x 12 socket head screw
-  11     M3 x 20 socket head screw (palm)
-  5      M3 x 25 socket head screw
-  26     M3 x 5.7 brass heat-set insert
-  16     M3 x 8 socket head screw
-  9      M4 x 10 socket head screw
-  9      M4 x 10 socket head screw (chest cover)
-  260    M4 x 12 socket head screw
-  5      M4 x 16 socket head screw
-  37     M4 x 8.1 brass heat-set insert
-  75     M5 nyloc nut
-  18     M5 x 12 socket head screw
-  53     M5 x 14 socket head screw
-  9      M5 x 16 socket head screw
-  7      M5 x 25 socket head screw (foot halves)
-  31     M5 x 45 socket head screw (tube clamp)
-  31     M5 x 55 socket head screw (tube clamp)
-  7      M5 x 70 socket head screw (rib clamp)
-  19     M5 x 9.5 brass heat-set insert
-  5      M6 ball stud with nut (push rod lower end)
-  9      M6 nyloc nut
-  4      M6 rod end (female, left or right thread to match the push rod)
-  6      M6 x 12.7 brass heat-set insert
-  4      M6 x 200 mm threaded steel push rod (cut to length)
-  5      M6 x 25 socket head screw
-  5      M6 x 30 socket head screw (pelvis halves)
-  12     PTFE tube, 1 mm inside, 300 mm (tendon sleeve)
-  8      load cell, 50 kg button or half-bridge type
-
-Filament
---------
-  10.2 kg (with 15% for test prints and failures) PA-CF filament
-  0.3 kg (with 15% for test prints and failures) TPU95 filament
-  0.0 kg (with 15% for test prints and failures) TPU85 filament
-  2.1 kg (with 15% for test prints and failures) PETG filament
+Totals from the STL files.
+     1  PA-CF: about 2.3 kg  (with 15% for supports and failed prints)
+     1  TPU95: about 0.6 kg  (with 15% for supports and failed prints)
+     1  PP: about 0.6 kg  (with 15% for supports and failed prints)
+     1  TPU85: about 0.1 kg  (with 15% for supports and failed prints)
+     1  PETG: about 0.4 kg  (with 15% for supports and failed prints)
+     1  AlSi10Mg printing (or machining): about 54.9 kg of finished parts
+     1  Ti64 printing (or machining): about 6.1 kg of finished parts
+     1  17-4PH printing (or machining): about 1.1 kg of finished parts
+     1  316L printing (or machining): about 6.9 kg of finished parts
