@@ -1,0 +1,127 @@
+Hale - buy list (everything that is not printed)
+================================================
+
+Generic types are given, not shops or brands: check each item against the sizes here before buying.
+Prices are left out on purpose because they change. The screw counts include about 10% spare.
+
+Joint actuators
+---------------
+  4      Type A joint actuator: 250 N m peak, 90 N m continuous, ~11 rad/s at 48 V, CAN-FD, absolute output encoder, 120 mm across   [hip pitch x2, knees x2]
+  14     Type B joint actuator: 120 N m peak, 40 N m continuous, ~15 rad/s, CAN-FD, absolute encoder, 100 mm across   [hip twist x2, hip roll x2, ankles x4, waist twist, waist bend, shoulder pitch x2, shoulder roll x2]
+  6      Type C joint actuator: 40 N m peak, 14 N m continuous, ~20 rad/s, CAN-FD, absolute encoder, 76 mm across   [upper arm twist x2, elbows x2, forearm twist x2]
+  6      Type D joint actuator: 10 N m peak, 3.5 N m continuous, ~25 rad/s, CAN-FD, absolute encoder, 56 mm across   [wrist pitch x2, wrist side x2, neck twist, neck nod]
+  2 (optional) Spare actuators, optional: one type A and one type B   [save weeks of waiting if a driver fails]
+
+Hands
+-----
+  12     Micro linear actuator, 15 mm stroke, about 40 N, 6 V, with position feedback (potentiometer)   [six per hand]
+  2      Raspberry Pi Pico 2 (hand board)
+  6      DRV8833 dual motor driver board   [three per hand]
+  2      CD74HC4051 8-channel analogue multiplexer board
+  2      MAX3485 RS-485 transceiver board (3.3 V)
+  2      USB to RS-485 adapter (for the computer end)
+  2      12 V to 6 V buck converter, 10 A   [finger drive power]
+
+Sensors and computer
+--------------------
+  1      Main computer: NVIDIA Jetson Orin NX 16 GB on a carrier board (or any 64-bit Linux computer with a CUDA GPU and 4+ USB ports)   [runs everything in hale/]
+  1      NVMe SSD, 512 GB or more
+  1      Stereo depth camera, USB 3, global shutter, about 90 degree view   [in the head]
+  2      USB camera, small, 1080p, wide angle   [one on each wrist (for learned skills)]
+  1      USB microphone array (4 mics) and a small 5 W speaker with USB sound card   [voice commands are not in the software yet]
+  1      Raspberry Pi Pico 2 (body board)   [safety, IMU and foot loads]
+  1      ICM-42688-P IMU breakout board (SPI)   [mount it at the middle of the pelvis]
+  1      ADS131M08 8-channel 24-bit ADC board   [reads the eight foot load cells]
+  5      USB to CAN-FD adapter (SocketCAN supported, 5 Mbit data rate)   [can0 left leg, can1 right leg, can2 left arm, can3 right arm, can4 waist and neck]
+  1      Wi-Fi 6 router or access point (for the teleop page and updates)
+
+Power and safety
+----------------
+  1      48 V (13S) lithium-ion battery pack, 30 Ah, with built-in BMS (100 A continuous) and XT90 lead   [about 1.4 kWh; use a ready-made pack, do not build one]
+  1      Charger for 13S lithium-ion (54.6 V), 5 A
+  1      DC contactor, 48 V 100 A rated contacts, 12 V coil   [cuts all motor power]
+  1      Red mushroom e-stop button, 22 mm, normally closed, latching (twist to release)   [on the upper back]
+  1      Wireless e-stop: handheld transmitter + receiver with a normally closed relay contact   [the operator keeps the transmitter in hand]
+  1      Pre-charge resistor 100 ohm 50 W and a 12 V relay   [charges the drivers' capacitors before the contactor closes]
+  1      Main fuse 80 A (ANL or MIDI) with holder   [right at the battery]
+  5      Fuses 20 A blade with holders   [one per CAN bus power branch]
+  1      DC-DC converter 48 V to 19 V, 150 W   [main computer]
+  1      DC-DC converter 48 V to 12 V, 100 W   [body board, contactor coil, cameras, hand power]
+  1      Key switch for logic power
+  2      Copper bus bar or distribution block, 48 V
+  40     XT60 and XT30 connector pairs   [actuator power taps]
+  5 m each Silicone wire 12 AWG red/black
+  10 m each Silicone wire 16 AWG red/black
+  20 m   CAN cable: twisted pair 24 AWG with shield
+  10     120 ohm CAN termination resistors   [one at each end of each bus]
+
+Frame stock (cut to length)
+---------------------------
+  2.4 m  6061 aluminium square tube 40 x 40 x 2 mm   [thighs 2 x 300 mm, shins 2 x 290 mm, spine 2 x 380 mm, shoulder crosses 2 x 120 mm (cut each to fit, see the guide)]
+  1.0 m  6061 aluminium square tube 30 x 30 x 2 mm   [upper arms 2 x 200 mm, elbow links 2 x 60 mm, wrists 2 x 100 mm]
+  1      Aluminium plate 4 mm, 250 x 150 mm   [stiffener under the pelvis halves]
+
+Tools and workshop safety (not part of the robot)
+-------------------------------------------------
+  1      Overhead lifting frame or gantry, rated 200 kg or more, with a chain hoist   [the robot must hang from it for bring-up and every first test of a new skill]
+  1      Two lifting straps and a chest harness for the robot   [clip to the lifting eye on the top rib frame]
+  1      3D printer with at least 256 x 256 x 256 mm build volume, hardened nozzle for PA-CF, enclosure
+  1      Soldering iron with heat-set insert tips
+  1      Torque wrench (2 to 12 N m) and metric hex bits
+  1      Medium-strength thread locker (blue)   [on every screw into an actuator]
+  1      Multimeter and a current-limited bench power supply (60 V, 5 A)   [for first power-up of each actuator]
+  1      Safety glasses and gloves
+
+Screws, nuts, inserts, bearings and pins (counted from the printed parts)
+-------------------------------------------------------------------------
+  12     1 mm braided steel or Dyneema cable, 400 mm (finger tendon)
+  2      1/4-20 x 8 mm camera screw
+  2      12 mm steel shaft, 70 mm long (ankle roll pin)
+  4      15 mm shaft collar
+  2      15 mm steel shaft, 120 mm long (ankle pitch pin)
+  20     2 mm steel pin, 16 mm long (linkage)
+  2      25 mm hook-and-loop strap with buckle, 600 mm
+  20     3 mm steel pin, 16 mm long
+  8      3 mm steel pin, 16 mm long (finger knuckle)
+  2      3 mm steel pin, 30 mm long (thumb swing)
+  4      6202-2RS ball bearing (15 x 35 x 11 mm)
+  14     M2 x 12 screw
+  14     M2.5 x 4 brass heat-set insert
+  71     M2.5 x 8 self-tapping screw (cover)
+  14     M2.5 x 8 socket head screw
+  33     M3 x 10 socket head screw
+  119    M3 x 12 socket head screw
+  11     M3 x 20 socket head screw (palm)
+  5      M3 x 25 socket head screw
+  26     M3 x 5.7 brass heat-set insert
+  16     M3 x 8 socket head screw
+  9      M4 x 10 socket head screw
+  9      M4 x 10 socket head screw (chest cover)
+  260    M4 x 12 socket head screw
+  5      M4 x 16 socket head screw
+  37     M4 x 8.1 brass heat-set insert
+  75     M5 nyloc nut
+  18     M5 x 12 socket head screw
+  53     M5 x 14 socket head screw
+  9      M5 x 16 socket head screw
+  7      M5 x 25 socket head screw (foot halves)
+  31     M5 x 45 socket head screw (tube clamp)
+  31     M5 x 55 socket head screw (tube clamp)
+  7      M5 x 70 socket head screw (rib clamp)
+  19     M5 x 9.5 brass heat-set insert
+  5      M6 ball stud with nut (push rod lower end)
+  9      M6 nyloc nut
+  4      M6 rod end (female, left or right thread to match the push rod)
+  6      M6 x 12.7 brass heat-set insert
+  4      M6 x 200 mm threaded steel push rod (cut to length)
+  5      M6 x 25 socket head screw
+  5      M6 x 30 socket head screw (pelvis halves)
+  12     PTFE tube, 1 mm inside, 300 mm (tendon sleeve)
+  8      load cell, 50 kg button or half-bridge type
+
+Filament
+--------
+  10.2 kg (with 15% for test prints and failures) PA-CF filament
+  0.3 kg (with 15% for test prints and failures) TPU95 filament
+  0.0 kg (with 15% for test prints and failures) TPU85 filament
+  2.1 kg (with 15% for test prints and failures) PETG filament

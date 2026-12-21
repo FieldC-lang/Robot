@@ -1,0 +1,218 @@
+Hale - assembly guide
+=====================
+
+Step 0. Before you start: safety
+--------------------------------
+Bought parts: Overhead lifting frame or gantry, Wireless e-stop, Red mushroom e-stop button
+  1. Hale is a 66 kg machine with motors strong enough to break bones. Read this whole guide before buying anything.
+  2. Build and test it with two people, in a clear room, with a lifting frame over it. Nobody stands within arm's reach of a powered robot unless it hangs from the frame and someone holds the wireless e-stop.
+  3. The e-stop buttons cut motor power through the contactor in hardware. Test them every time you switch on (step 17). Never bypass them, never run with the covers off near people, and never let children near it while it is powered.
+  4. Nothing in this kit has been built or strength tested yet. Treat every printed bracket as unproven: inspect it after each session and replace anything cracked or creeping.
+  Check: Lifting frame rated 200 kg or more is set up
+  Check: Wireless e-stop works on the bench (its relay clicks open)
+
+Step 1. Print the test prints and tune your printer
+---------------------------------------------------
+Printed parts: test-tube-fit, test-inserts, test-b-flange
+Tools: Soldering iron with insert tips, Hex keys
+  1. Print the three test parts in PA-CF with the settings on their cards.
+  2. Slide a 40 mm tube into the fit gauge: it should go into the middle (40.4 mm) hole with light hand pressure.
+  3. Set one insert of each size in the insert block. They should go in square and flush.
+  4. Bolt the type B flange test to an actuator output with all 8 screws. If any hole is off, measure your actuators and change ACT in cad/blocks.py, then run export.py to remake every part.
+  Check: Tube fits the 40.4 mm hole
+  Check: All 8 flange screws go in by hand
+
+Step 2. Print every part and set the inserts
+--------------------------------------------
+Bought parts: PA-CF, PETG and TPU filament, Heat-set inserts
+Tools: 3D printer 256 mm, Soldering iron
+  1. Print by group in the order of this guide, so you can start building while the rest prints. PA-CF needs a hardened nozzle, a dry spool and an enclosure.
+  2. Every load-bearing bracket uses the bracket profile (6 walls, 50% gyroid). Do not lower these settings to save time.
+  3. Set the heat-set inserts in each part as soon as it is cool. Label the left and right parts with a marker.
+  Check: All 181 prints done
+  Check: No part has layer splits on its bolt faces
+
+Step 3. Cut and drill the aluminium tubes
+-----------------------------------------
+Bought parts: 40 x 40 x 2 mm tube, 30 x 30 x 2 mm tube
+Tools: Metal saw or chop saw, Drill and 5.5 mm bit, Deburring tool
+  1. Cut the 40 mm tube: thighs 2 x 300 mm, shins 2 x 290 mm, spine 2 x 380 mm, shoulder crosses 2 x 120 mm. Cut the 30 mm tube: upper arms 2 x 200 mm, elbow links 2 x 60 mm, wrists 2 x 100 mm.
+  2. Deburr every end. Push each tube fully into its sockets on the bench and drill 5.5 mm through tube and socket at each clamp bolt, so the bolts lock the tube instead of only squeezing it.
+  3. Check the joint-to-joint lengths with the parts dry-fitted: hip pitch axis to knee axis 400 mm, knee axis to ankle axis 400 mm, shoulder axis to elbow axis 280 mm. Trim the tubes if you are more than 2 mm long.
+  Check: Hip to knee 400 mm +-2
+  Check: Knee to ankle 400 mm +-2
+  Check: Shoulder to elbow 280 mm +-2
+
+Step 4. Bench-test and set up every actuator
+--------------------------------------------
+Bought parts: All 30 joint actuators, USB to CAN-FD adapter, Bench power supply
+Tools: Bench supply, Laptop with the maker's setup tool
+  1. Power each actuator alone from a current-limited supply (48 V, 2 A limit) with nothing on its output.
+  2. With the maker's tool, set: control mode "MIT" (position, velocity, gains and torque in one 8-byte frame), CAN-FD 1 Mbit/5 Mbit, and the CAN id and bus from the table in hale/robot.py (for example left knee = can0, id 4).
+  3. Set the frame scaling to match hale/hal/protocol.py (position +-12.5 rad; speed and torque to 1.5x and 1.1x the type's rating; kp up to 2000 for types A and B).
+  4. Turn the output by hand and check the encoder reading changes smoothly. Label each actuator with its joint name.
+  Check: All 30 answer on the bench
+  Check: Each has its label and id
+
+Step 5. Pelvis and waist
+------------------------
+Printed parts: pelvis-half-L, pelvis-half-R, waist-yaw-mount, waist-twist-bend-bracket
+Bought parts: Two type B actuators, Aluminium stiffener plate
+Tools: Torque wrench, Thread locker
+  1. Bolt the two pelvis halves together through their inner walls (M6) with the aluminium plate underneath.
+  2. Bolt the left and right hip twist (type B) actuators under the pelvis, output down. Every screw into an actuator gets blue thread locker and its torque: M3 1.2 N m, M4 2.8 N m, M5 5.5 N m, M6 9 N m.
+  3. Bolt the waist mount on top, the waist twist actuator on it (output up), the twist-to-bend bracket on that, and the waist bend actuator on its side in the bracket.
+  Check: Pelvis does not flex when you twist it by hand
+  Check: Every actuator screw marked with a paint pen after torquing
+
+Step 6. Hips
+------------
+Printed parts: hip-twist-roll-bracket, hip-roll-pitch-bracket
+Bought parts: Two type B and two type A actuators
+Tools: Torque wrench
+  1. On each hip twist output, bolt a twist-to-roll bracket, then a hip roll (type B) actuator lying front to back.
+  2. On each roll output bolt a roll-to-pitch bracket and the big hip pitch (type A) actuator sideways. The hip twist, roll and pitch axes must meet at one point: check that the pitch axis passes under the twist axis.
+  Check: Three hip axes meet within 3 mm
+  Check: Hip swings freely through its range with the motors off
+
+Step 7. Thighs and knees
+------------------------
+Printed parts: thigh-top, knee-mount
+Bought parts: Two type A actuators, Thigh tubes
+Tools: Zero-pose jig
+  1. Bolt a thigh top to each hip pitch output and clamp the thigh tube in it (two M5 through the drilled holes, nyloc nuts).
+  2. Clamp the knee mount on the tube's lower end, its flange facing the same way as the hip pitch, and bolt the knee (type A) actuator into it.
+  Check: Knee axis parallel to the hip pitch axis
+  Check: Hip pitch axis to knee axis 400 mm
+
+Step 8. Shins and ankle motors
+------------------------------
+Printed parts: shank-top, ankle-motor-cradle
+Bought parts: Four type B actuators, Shin tubes
+  1. Bolt a shin top to each knee output and clamp the shin tube in it.
+  2. Clamp the ankle motor cradle round the shin tube just below the shin top and bolt the two ankle (type B) actuators in it, outputs facing out on each side.
+  Check: Ankle actuators clear the thigh at full knee bend
+
+Step 9. Ankles and feet
+-----------------------
+Printed parts: ankle-yoke, ankle-cross-block, foot-yoke, ankle-crank, pushrod-gauge
+Bought parts: 6202 bearings, 15 mm and 12 mm steel shafts, M6 rod ends, ball studs and push rods
+Tools: Pushrod gauge, Bearing press or vice
+  1. Press two 6202 bearings into each ankle yoke and clamp the yoke on the bottom of the shin tube.
+  2. Slide the 15 mm pitch pin through the yoke and the cross block, with a collar each side. Fit the 12 mm roll pin down through the cross block into the foot yoke.
+  3. Bolt a crank on each ankle actuator output. Set both push rods to 216 mm with the gauge, then fit them between the crank rod ends and the foot yoke ball studs.
+  4. Move the foot by hand: forward/back and side to side should both be smooth, with no binding at the ends of travel.
+  Check: Push rods both 216 mm
+  Check: Foot moves +-0.35 rad roll and -0.8 to 0.6 rad pitch without binding
+
+Step 10. Feet and load cells
+----------------------------
+Printed parts: foot-frame-toe, foot-frame-heel, sole-toe, sole-heel
+Bought parts: Eight 50 kg load cells
+Tools: Contact cement for TPU
+  1. Fit two load cells in each foot frame half, wires out through the slot. Join toe and heel halves with three M5 bolts.
+  2. Bolt the foot yoke on the heel half. Glue the TPU soles on, lining up their bumps with the load cell buttons.
+  3. Run the eight load cell cables up the shins to the pelvis (they go to the body board).
+  Check: Each load cell reads when pressed (step 17)
+
+Step 11. Spine and chest frames
+-------------------------------
+Printed parts: spine-base, rib-frame-low, rib-frame-mid, rib-frame-top
+Bought parts: Two spine tubes
+Tools: Drill
+  1. Bolt the spine base to the waist bend output and clamp the two spine tubes upright in it.
+  2. Slide the low, mid and top rib frames down the tubes (low just above the waist, top 330 mm above the waist axis), drill through at each clamp and bolt them.
+  3. Screw the lifting eye (an M10 steel eye bolt through a steel plate) to the top rib frame. This is what the robot hangs from: do not hang it from printed parts alone.
+  Check: Top rib frame level
+  Check: The robot can be lifted by the eye with no flex
+
+Step 12. Battery, power and the e-stop chain
+--------------------------------------------
+Printed parts: battery-tray, estop-housing
+Bought parts: 48 V battery, Contactor, Fuses, Pre-charge resistor and relay, E-stop buttons, DC-DC converters
+Tools: Multimeter, Crimp tool
+  1. Strap the battery in its tray between the low and mid rib frames. Put the 80 A fuse right at the battery plus lead.
+  2. Wire the e-stop chain in series: 12 V -> back e-stop button (NC) -> wireless e-stop relay (NC) -> body board contactor relay -> contactor coil. Any one of them opening drops the contactor.
+  3. Through the contactor go only the motor supplies. The computer and the body board run from the key switch, so the robot can still think and talk when the motors are cut.
+  4. Fit the pre-charge resistor and relay across the contactor so the drivers' capacitors charge slowly first.
+  5. Test the chain with no actuators connected: press each e-stop and check with the meter that the contactor opens every time.
+  Check: Back button opens the contactor
+  Check: Wireless button opens the contactor
+  Check: Unplugging the body board USB opens it within 20 ms (heartbeat)
+
+Step 13. Computer, boards and CAN wiring
+----------------------------------------
+Printed parts: computer-tray, electronics-tray, body-board-case
+Bought parts: Main computer, USB to CAN-FD adapters, Body board parts
+Tools: Multimeter
+  1. Fit the computer and the electronics trays on the top rib frame. Mount the body board with its IMU at the middle of the pelvis, arrow forward.
+  2. Wire five CAN buses as daisy chains with a 120 ohm resistor at each end: can0 left leg (6), can1 right leg (6), can2 left arm (7), can3 right arm (7), can4 waist and neck (4).
+  3. Each bus also carries 48 V power from its own 20 A fuse. Keep CAN twisted pairs away from motor power where you can.
+  Check: Each bus measures about 60 ohm between CAN-H and CAN-L with power off
+
+Step 14. Shoulders and arms
+---------------------------
+Printed parts: shoulder-mount-L, shoulder-mount-R, shoulder-pitch-roll-bracket, shoulder-roll-twist-bracket, upper-arm-top, elbow-mount, forearm-top, forearm-twist-mount, wrist-tube-top, wrist-mount, wrist-pitch-yaw-bracket
+Bought parts: Four type B, six type C and four type D actuators, Arm tubes
+Tools: Torque wrench
+  1. Clamp a shoulder mount on each side of the top rib frame (on the short cross tubes) and bolt the shoulder pitch actuators in, axis sideways.
+  2. Build each arm out from the shoulder in this order: pitch-to-roll bracket and roll actuator, roll-to-twist bracket and upper arm twist actuator, upper arm top and tube, elbow mount and elbow actuator, forearm top and the short tube, forearm twist mount and actuator, wrist tube top and tube, wrist mount and wrist pitch actuator, wrist bracket and the wrist side actuator.
+  Check: Arm hangs straight with all motors off
+  Check: Shoulder to elbow 280 mm
+
+Step 15. Hands
+--------------
+Printed parts: palm-back-L, palm-back-R, palm-front-L, palm-front-R, finger-prox, finger-dist, finger-link, thumb-prox, thumb-dist, thumb-base-L, thumb-base-R, finger-drive-rack-L, finger-drive-rack-R, fingertip-pad, hand-board-case
+Bought parts: Twelve micro linear actuators, Hand boards, Tendons and PTFE sleeves
+Tools: Small hex keys, Superglue for pads
+  1. Pin the four fingers into each palm back (3 mm pins), each finger's tip bone pinned to its first bone and coupled with a link bar.
+  2. Fit the thumb base on the index side and the thumb bones on it.
+  3. Clamp the finger drive rack on the wrist tube, fit the six linear actuators and run a tendon from each through a PTFE sleeve, past the wrist, to its finger's first bone.
+  4. Bolt the palm to the wrist side actuator's output and close the palm with the palm front. Glue on the fingertip pads.
+  5. Wire the actuators to the hand board and run its RS-485 cable up the arm to the computer's adapter.
+  Check: Each finger closes fully and opens by its spring when its drive is off
+
+Step 16. Neck and head
+----------------------
+Printed parts: neck-twist-mount, neck-twist-nod-bracket, camera-bracket, head-shell-front, head-shell-back
+Bought parts: Two type D actuators, Stereo depth camera
+  1. Bolt the neck mount on the top rib frame, the neck twist actuator on it, the twist-to-nod bracket and the nod actuator.
+  2. Fix the depth camera on its bracket on the nod output, level, and run its USB 3 cable down to the computer with a strain relief loop at the neck.
+  3. Fit the head shells.
+  Check: Camera is level and looks straight ahead at zero
+
+Step 17. Install the software and flash the boards
+--------------------------------------------------
+Tools: Laptop or keyboard and screen
+  1. On the main computer (Ubuntu 22.04 or newer, 64-bit): save hale-software-1.0.0.zip from the app's Software tab, unzip it and run pip install ./hale-software (README.md in the zip has the details).
+  2. Flash MicroPython onto the three Pico 2 boards and copy firmware/body_board/main.py and firmware/hand_board/main.py onto them.
+  3. Add the udev rules from docs/udev so the boards appear as /dev/hale-body, /dev/hale-hand-L and /dev/hale-hand-R, and set the CAN buses up (docs/BRINGUP.md).
+  4. Run python -m hale selftest: all 26 tests should pass. Try python -m hale sim-walk on the computer before the robot moves at all.
+  Check: selftest passes on the robot's computer
+
+Step 18. Bring-up, hanging from the frame
+-----------------------------------------
+Printed parts: zero-pose-jig
+Tools: Lifting frame, Wireless e-stop
+  1. Hang the robot from the lifting frame by its eye, feet 5 cm off the floor. One person holds the wireless e-stop the whole time.
+  2. Switch on logic only (key switch), then run python -m hale bringup --check: every driver must answer, temperatures low, the e-stop chain closed.
+  3. Calibrate the zeros: put each leg straight in the zero-pose jig, arms straight down, and run python -m hale calibrate (docs/BRINGUP.md step 6).
+  4. Close the contactor and run python -m hale run. The robot moves to its standing pose over 3 seconds at low speed. Jog single joints from the teleop page.
+  5. Only when every joint behaves: lower the frame until the feet just carry weight, still on the harness, and let it stand. Then let it take steps on the harness with slack in the straps.
+  Check: Pressing either e-stop drops the robot limp every time
+  Check: It stands for 5 minutes on the harness
+  Check: It takes 20 steps on the harness without the straps going tight
+
+Step 19. Covers and cable tidying
+---------------------------------
+Printed parts: thigh-cover, shin-cover, upper-arm-cover, forearm-cover, chest-cover-front, chest-cover-back, cable-clip-40, cable-clip-30
+  1. Clip every cable bundle to its tube every 100 mm, with loops at each joint so nothing pulls at full travel.
+  2. Fit the covers last. They keep fingers out of the gaps between the brackets: do not run near people without them.
+  Check: Full range of every joint without any cable going tight
+  Check: The back e-stop button stays clear and easy to hit
+
+Step 20. Teach it jobs
+----------------------
+  1. Start with what already works in the simulator: walking, standing balance, wiping a table and lifting a box between both hands. Try each on the harness first.
+  2. For everything else, teach by demonstration: open the teleop page, switch on recording, do the job 50 or more times by remote control, then train with python -m hale learn --label NAME on your recordings.
+  3. Test every new skill in the simulator first, then on the harness, and only then free. Keep people out of reach the first hundred times.

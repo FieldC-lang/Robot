@@ -1,0 +1,36 @@
+Crate to Chores 3D 1.0.0 - test report (2026-12-21)
+===================================================
+
+What was NOT tested
+- Nothing has been printed, assembled, powered or loaded. No part is strength tested.
+- The software has not run on real motors, boards or sensors. The body and hand board firmware has not run on a board.
+- Actuator interface sizes (bolt circles, pilots) are generic assumptions: check them with the flange test print (step 1).
+
+STL files (cad/export.py): 71 files, 181 prints, 0 failed
+- Every file: watertight, faces pointing out, one solid piece, no degenerate triangles, fits 250 x 250 x 250 mm,
+  and read back from the written file the way a slicer reads it (same triangle count, volume and size).
+- Filament before spares: PA-CF about 8.9 kg, PETG 1.8 kg, TPU 95A 0.27 kg, TPU 85A 7 g.
+
+Software (python -m hale selftest): 26 passed, also from a fresh install of hale-software-1.0.0.zip
+- Leg inverse kinematics exact to 1e-14 m; CAN-FD protocol packs and unpacks every joint type; safety monitor trips and latches.
+- Stands. Walks at 0.3 and 0.5 m/s forward, backwards, sideways and turning, using its own estimator.
+- Walking survives each of: sensor noise, 8 kg extra, friction 0.6, motors at 80% strength, 4 to 6 ms delay.
+  FAILS with 10 ms delay, and with noise + 8 kg + 4 ms delay all at once.
+- Takes 120 N shoves for 0.15 s from all four sides standing and walking. 150 N only from behind; 200 N knocks it over.
+- Estimator within 12 cm of the true position over a walk.
+- Finds tables and objects in the depth image.
+- Wipes a table: hand on the table about 40% of the run, about 34 N.
+- Lifts a 3 kg box between both palms and walks 1 m with it. Putting it down on a second counter FAILS (it falls).
+- Picking up a can in one hand FAILS (0 of 8 tries: the fingers push the can away).
+- A reach policy learned from demonstrations: 3 of 4 or better within 35 mm (12 of 12 with 40 demonstrations).
+- Training a policy from recorded teleop demonstrations works (python -m hale learn).
+
+App (app/tools/uitest.js, headless Chromium with software 3D): 120 checks passed
+- All five simulator clips play with captions; tapping the robot names the part and its build step.
+- Every part page (71) draws its part; four "where it goes" views highlight the right bodies.
+- Downloaded STL files are byte-for-byte the files on disk; a body-area zip and the software zip download correctly.
+- All 21 guide steps open; a step stays open until its checks are ticked.
+- Buy, Software, Safety and Settings tabs; dark mode; no page errors.
+- Android: v1 and v2 signatures verified, package app.cratetochores.kit version 1.0.0 code 1, the page inside is the .html.
+- Debian: package builds, installs the page, the STL files and the software zip; crate-to-chores --version works.
+  Not tested on a phone or a desktop by hand.
